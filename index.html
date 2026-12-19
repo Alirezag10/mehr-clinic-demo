@@ -17,18 +17,13 @@
     }
     :root { --ink:#0f3d3e; --gold:#a48549; --muted:#586763; --paper:#FAF9F6; --rule:#e7e5e4; --section-gap:clamp(5rem,8vw,7rem); }
     * { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-block-start:100px }
     body {
-      display:grid;
-      grid-template-rows:minmax(0,1fr) auto;
-      block-size:100vh;
-      block-size:100dvh;
-      overflow:hidden;
       margin:0;
       color:var(--ink);
       background:var(--paper);
       font-family:Vazirmatn,Tahoma,sans-serif;
     }
-    .page-scroll { min-width:0; overflow-y:auto; scroll-behavior:smooth; scroll-padding-block-start:100px }
     .antialiased { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale }
     .selection\:bg-amber-100::selection,.selection\:bg-amber-100 *::selection { background:#fef3c7 }
     .font-loading body { visibility:hidden }
@@ -295,12 +290,37 @@
     .site-footer h2 { margin:0 0 9px; font-size:16px; font-weight:800 }
     .site-footer address,.site-footer p { margin:0; color:var(--muted); font-size:14px; font-style:normal; }
     .site-footer address { line-height:1.95 }
+    .site-footer .footer-note {
+      margin-block-start:24px;
+      padding-block-start:12px;
+      border-block-start:1px solid var(--rule);
+      font-size:12px;
+      line-height:1.75;
+    }
     .social-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:16rem }
     .social-link { min-height:44px; padding:6px 10px; font-size:12px }
     .social-link .icon { width:17px; height:17px }
-    .booking-dock { padding-block:8px calc(8px + env(safe-area-inset-bottom)); border-block-start:1px solid var(--rule); background:#fff }
-    .booking-dock .wrap { display:flex; justify-content:flex-end }
-    .booking-dock .button { min-height:44px; padding-block:6px; border-radius:9px }
+    .booking-dock { display:none }
+    @media(max-width:700px) {
+      html {
+        --booking-dock-height:calc(61px + env(safe-area-inset-bottom));
+        scroll-padding-block-end:var(--booking-dock-height);
+      }
+      body { padding-block-end:var(--booking-dock-height) }
+      .booking-dock {
+        position:fixed;
+        z-index:4;
+        inset-inline:0;
+        inset-block-end:0;
+        display:block;
+        block-size:var(--booking-dock-height);
+        padding-block:8px calc(8px + env(safe-area-inset-bottom));
+        border-block-start:1px solid var(--rule);
+        background:#fff;
+      }
+      .booking-dock .wrap { display:flex; justify-content:flex-end }
+      .booking-dock .button { min-height:44px; padding-block:6px; border-radius:9px }
+    }
     @media(min-width:660px) {
       .visit-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
       .contact-banner { grid-template-columns:minmax(0,1fr) auto }
@@ -311,7 +331,7 @@
       .footer-grid { grid-template-columns:1.2fr 1.15fr 1fr auto }
     }
     body p.leading-8 { line-height:2rem }
-    @media(prefers-reduced-motion:reduce) { .page-scroll { scroll-behavior:auto } *,*::before,*::after { transition:none!important } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } *,*::before,*::after { transition:none!important } }
   </style>
   <script>
     if (document.fonts) {
@@ -498,7 +518,7 @@
           <div class="faq-item">
             <h3><button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-implant">آیا ایمپلنت درد دارد؟<span class="faq-toggle"><svg class="icon" data-lucide="chevron-down" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><use href="#lucide-chevron-down"/></svg></span></button></h3>
             <div class="faq-answer" id="faq-implant">
-              <div><p class="leading-8">جای‌گذاری ایمپلنت معمولاً با بی‌حسی موضعی انجام می‌شود. بعد از برطرف شدن بی‌حسی ممکن است مدتی درد یا تورم داشته باشید. دندانپزشک پیش از درمان دربارهٔ کنترل درد و مراقبت‌های بعدی توضیح می‌دهد. <a href="https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant">راهنمای <span lang="en">NHS</span></a></p></div>
+              <div><p class="leading-8">جای‌گذاری ایمپلنت معمولاً با بی‌حسی موضعی انجام می‌شود. بعد از برطرف شدن بی‌حسی ممکن است مدتی درد یا تورم داشته باشید. دندانپزشک پیش از درمان دربارهٔ کنترل درد و مراقبت‌های بعدی توضیح می‌دهد.</p></div>
             </div>
           </div>
           <div class="faq-item">
@@ -557,6 +577,7 @@
             </div>
           </section>
         </div>
+        <p class="footer-note">نسخه نمایشی (دمو) — طراحی‌شده برای معرفی کلینیک</p>
       </div>
     </footer>
   </div>
@@ -573,16 +594,20 @@
     <form method="dialog"><button class="button secondary">بستن</button></form>
   </dialog>
   <script>
-    const pageScroll = document.querySelector('.page-scroll');
-    const header = pageScroll.querySelector('header');
+    const header = document.querySelector('header');
+    const bookingDock = document.querySelector('.booking-dock');
     const nav = document.querySelector('#navigation');
     const toggle = document.querySelector('.toggle');
     const notice = document.querySelector('#notice');
     const desktopMenu = matchMedia('(min-width:950px)');
 
+    function viewportBottom() {
+      const dock = bookingDock.getBoundingClientRect();
+      return dock.height > 0 ? dock.top : document.documentElement.clientHeight;
+    }
     function sizeOpenMenu() {
       if (!nav.classList.contains('open')) return;
-      const available = pageScroll.getBoundingClientRect().bottom - header.getBoundingClientRect().bottom;
+      const available = viewportBottom() - header.getBoundingClientRect().bottom;
       nav.style.setProperty('--menu-space', Math.max(0, available) + 'px');
     }
     function setMenu(open) {
@@ -594,8 +619,9 @@
       }
     }
     const menuResizeObserver = new ResizeObserver(sizeOpenMenu);
-    menuResizeObserver.observe(pageScroll);
+    menuResizeObserver.observe(bookingDock);
     menuResizeObserver.observe(header);
+    window.addEventListener('resize', sizeOpenMenu);
     function showNotice(title, text) {
       document.querySelector('#notice-title').textContent = title;
       document.querySelector('#notice-text').textContent = text;
@@ -612,16 +638,18 @@
         setMenu(false);
         toggle.focus();
       }
-      if (event.key !== 'PageDown' || event.defaultPrevented || notice.open ||
+      if (event.key !== 'PageDown' || event.defaultPrevented ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-      const focused = document.activeElement;
-      if (focused !== document.body && focused !== document.documentElement &&
-          !focused?.matches('.booking-dock button')) return;
+      if (notice.open) {
+        event.preventDefault();
+        return;
+      }
+      if (!bookingDock.contains(document.activeElement)) return;
 
       event.preventDefault();
-      const step = Math.max(1, pageScroll.clientHeight - header.offsetHeight);
-      pageScroll.scrollBy({top:step, behavior:'instant'});
+      const step = Math.max(1, viewportBottom() - header.offsetHeight);
+      window.scrollBy({top:step, behavior:'instant'});
     });
     document.addEventListener('click', event => {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
@@ -635,11 +663,11 @@
         if (document.activeElement !== target) return;
         const control = target.getBoundingClientRect();
         const top = header.getBoundingClientRect().bottom + 8;
-        const bottom = pageScroll.getBoundingClientRect().bottom - 8;
+        const bottom = viewportBottom() - 8;
         if (control.top < top) {
-          pageScroll.scrollBy({top:control.top - top, behavior:'instant'});
+          window.scrollBy({top:control.top - top, behavior:'instant'});
         } else if (control.bottom > bottom) {
-          pageScroll.scrollBy({top:control.bottom - bottom, behavior:'instant'});
+          window.scrollBy({top:control.bottom - bottom, behavior:'instant'});
         }
       });
     });
@@ -691,7 +719,7 @@
         if (bookingUrl) {
           window.open(bookingUrl, '_blank', 'noopener,noreferrer');
         } else {
-          showNotice('رزرو نوبت', 'در حال حاضر رزرو آنلاین در دسترس نیست.');
+          showNotice('رزرو نوبت', 'نسخه نمایشی: در سایت نهایی این دکمه مستقیم به واتساپ کلینیک متصل می‌شود.');
         }
       });
     });
