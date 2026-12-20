@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF7F1">
+  <meta name="description" content="معرفی خدمات کلینیک پوست، مو و زیبایی و درخواست نوبت مشاوره در واتساپ.">
+  <title>کلینیک پوست، مو و زیبایی</title>
+  <link rel="preload" href="./images/beauty-vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Hallmark v2.0.0 | genre: editorial | theme: Newsprint, adapted for Persian | shape: Catalogue | job: book | signature: documentary facial photograph paired with a ruled service list */
+    /* Critique: the specific treatment photography and service list carry the page. A shared clinic template would dilute both. */
+    /* waive 44c: the first desktop viewport also previews the service catalogue. */
+    /* waive 59, 77: the compact booking section sits close to the visit guide and needs only one action. */
+    :root {
+      --paper: #fbf7f1;
+      --ink: #292523;
+      --rose: #805247;
+      --rose-dark: #633d34;
+      --muted: #60544f;
+      --rule: #d7c6bb;
+      --wash: #f0e5da;
+      --font: Vazirmatn, Tahoma, sans-serif;
+      --page: 72rem;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      --gap: clamp(1.5rem, 5vw, 4.5rem);
+      --section-space: clamp(3rem, 7vw, 6.5rem);
+    }
+
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("./images/beauty-vazirmatn.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.75 var(--font); font-synthesis: none; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-weight: 600; line-height: 1.35; overflow-wrap: break-word; min-inline-size: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:focus-visible { outline: 2px solid var(--rose-dark); outline-offset: 4px; }
+    img { display: block; inline-size: 100%; block-size: auto; }
+    .wrap { inline-size: min(calc(100% - var(--gutter) * 2), var(--page)); margin-inline: auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: 1rem; border-block-end: 1px solid var(--rule); }
+    .wordmark { font-weight: 600; }
+    .nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-size: .875rem; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .skip { position: absolute; inset-block-start: .5rem; inset-inline-start: var(--gutter); z-index: 1; background: var(--paper); padding: .5rem 1rem; transform: translateY(-160%); }
+    .skip:focus-visible { transform: none; }
+    .hero { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: var(--gap); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+    h1, h2 { text-wrap: balance; }
+    h1 { font-size: clamp(2.3rem, 5.2vw, 4.75rem); }
+    .hero-copy > p { margin-block: .75rem 1.25rem; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.125rem); }
+    .booking { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3rem; padding: .5rem 1.25rem; border-radius: .5rem; background: var(--rose); color: var(--paper); text-align: center; text-decoration: none; font-weight: 600; }
+    .booking:hover, .booking:active { background: var(--rose-dark); }
+    .demo-note { display: block; margin-block-start: .5rem; color: var(--muted); font-size: .875rem; }
+    .hero-image { aspect-ratio: 3 / 2; object-fit: cover; background: var(--wash); }
+    .services { padding-block: 2rem var(--section-space); border-block-start: 4px double var(--rule); }
+    h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+    .service-list { margin-block: 1.25rem 0; padding: 0; list-style: none; border-block-start: 1px solid var(--rule); }
+    .service-list li { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: .25rem var(--gap); padding-block: 1rem; align-items: baseline; border-block-end: 1px solid var(--rule); }
+    h3 { font-size: clamp(1.125rem, 2vw, 1.5rem); }
+    .service-list p, .visit p { color: var(--muted); text-wrap: pretty; }
+    .visit-band { background: var(--wash); }
+    .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); align-items: center; gap: var(--gap); padding-block: clamp(2rem, 5vw, 4rem); }
+    .visit p { margin-block-start: .75rem; max-inline-size: 32rem; }
+    .visit img { aspect-ratio: 3 / 2; object-fit: cover; }
+    .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; padding-block: clamp(2rem, 6vw, 4.5rem); }
+    .closing p { color: var(--muted); margin-block-start: .5rem; }
+    footer { border-block-start: 1px solid var(--rule); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .875rem; }
+    .photo-credits { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block: .25rem 0; padding-inline-start: 0; list-style: none; }
+    .photo-credits bdi { font-variant-numeric: tabular-nums; }
+
+    @media (min-width: 60rem) {
+      .hero-image { aspect-ratio: 6 / 5; }
+    }
+
+    @media (max-width: 44rem) {
+      .hero, .visit { grid-template-columns: minmax(0, 1fr); }
+      .hero { gap: 1.5rem; padding-block: 2rem; }
+      .service-list li { grid-template-columns: minmax(0, 1fr); }
+      .masthead { padding-block: .75rem; }
+      .visit { gap: 1.25rem; }
+    }
+
+    @media (max-width: 30rem) {
+      :root { --gutter: 1.5rem; --section-space: 2.5rem; }
+      .masthead { column-gap: .75rem; row-gap: 0; padding-block: .5rem; }
+      .nav { gap: .75rem; }
+      h1 { font-size: 2.25rem; }
+      .closing .booking { inline-size: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+  <header class="masthead wrap">
+    <span class="wordmark">کلینیک پوست، مو و زیبایی</span>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#services">خدمات</a>
+      <a href="#visit">پیش از مراجعه</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">مراقبت از پوست، مو و زیبایی</h1>
+        <p>خدمات کلینیک را مرور کنید و برای مشاوره پیام بدهید.</p>
+        <a class="booking" href="https://wa.me/?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D8%B1%D8%B2%D8%B1%D9%88%20%D9%86%D9%88%D8%A8%D8%AA%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%BE%D9%88%D8%B3%D8%AA%D8%8C%20%D9%85%D9%88%20%D9%88%20%D8%B2%DB%8C%D8%A8%D8%A7%DB%8C%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85.">درخواست نوبت در واتساپ</a>
+        <small class="demo-note">در این دمو، گیرنده را در واتساپ انتخاب کنید</small>
+      </div>
+      <picture>
+        <source media="(max-width: 44rem)" srcset="./images/beauty-facial-mobile.webp">
+        <img class="hero-image" src="./images/beauty-facial.webp" width="1120" height="746" fetchpriority="high" alt="انجام فیشال صورت در یک مرکز مراقبت پوست">
+      </picture>
+    </section>
+
+    <section class="services wrap" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">خدمات کلینیک</h2>
+      <ul class="service-list" role="list">
+        <li><h3>تزریق ژل و بوتاکس</h3><p>مشاوره دربارهٔ فرم لب و صورت یا خطوط ناشی از حرکت عضلات.</p></li>
+        <li><h3>لیزر موهای زائد</h3><p>بررسی ناحیهٔ مدنظر و گفت‌وگو دربارهٔ برنامهٔ جلسات.</p></li>
+        <li><h3>فیشال و پاکسازی تخصصی</h3><p>انتخاب نوع فیشال و پاکسازی متناسب با نیاز پوست.</p></li>
+        <li><h3>جوان‌سازی و مزوتراپی</h3><p>مشاوره دربارهٔ گزینه‌های جوان‌سازی بر اساس وضعیت پوست.</p></li>
+      </ul>
+    </section>
+
+    <section class="visit-band" id="visit" aria-labelledby="visit-title">
+      <div class="visit wrap">
+        <div>
+          <h2 id="visit-title">پیش از مراجعه</h2>
+          <p>در واتساپ نام خدمت و زمان‌های مناسب‌تان را بنویسید. اگر هنوز خدمتی را انتخاب نکرده‌اید، برای مشاوره نوبت بگیرید.</p>
+        </div>
+        <img src="./images/beauty-care.webp" width="720" height="481" loading="lazy" decoding="async" alt="ماساژ صورت در یک جلسهٔ مراقبت پوست">
+      </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="booking-title">
+      <div>
+        <h2 id="booking-title">رزرو نوبت مشاوره</h2>
+        <p>پیام آماده را در واتساپ باز کنید و در صورت نیاز آن را تکمیل کنید.</p>
+      </div>
+      <a class="booking" href="https://wa.me/?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%88%20%D8%B1%D8%B2%D8%B1%D9%88%20%D9%86%D9%88%D8%A8%D8%AA%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%BE%D9%88%D8%B3%D8%AA%D8%8C%20%D9%85%D9%88%20%D9%88%20%D8%B2%DB%8C%D8%A8%D8%A7%DB%8C%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85.">درخواست نوبت در واتساپ</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>عکس‌های نمونه از ویکی‌مدیا کامنز</p>
+      <ul class="photo-credits" role="list">
+        <li>فیشال:
+          <a href="https://commons.wikimedia.org/wiki/File:Korean_Gloow_Facial_at_Gloow_Beauty_Treatment.webp"><bdi lang="en">Gloow europe</bdi></a>
+          <a href="https://creativecommons.org/licenses/by/4.0/"><bdi lang="en">(CC BY 4.0)</bdi></a>، با تغییر اندازه و فشرده‌سازی
+        </li>
+        <li>ماساژ صورت:
+          <a href="https://commons.wikimedia.org/wiki/File:MASAJE_FACIAL.jpg"><bdi lang="en">Hotel Costa Calero</bdi></a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/"><bdi lang="en">(CC0)</bdi></a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
