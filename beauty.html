@@ -8,8 +8,8 @@
   <title>کلینیک پوست، مو و زیبایی</title>
   <link rel="preload" href="./beauty-assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Hallmark v2.0.0 | custom editorial | job: book | signature: a treatment-room portrait alongside the Persian headline */
-    /* Critique: the documentary photograph establishes the clinical setting; the olive sprig belongs beside the slower visit guide. */
+    /* Hallmark v2.0.0 | custom editorial | job: book | signature: a consultation photograph alongside the Persian headline */
+    /* Critique: the hero carries the main photograph while the service grid uses smaller, consistent crops. */
     /* waive 7b, 80: the approved palette specifies white CTA text and the brief calls for a Hairline figure. */
     :root {
       --paper: #FAF9F6;
@@ -50,7 +50,10 @@
     .button { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-block-size: 3.25rem; padding: .75rem 1.25rem; border: 1px solid var(--olive); background: var(--olive); color: var(--white); font-weight: 600; text-decoration: none; transition: background-color .22s ease, color .22s ease; }
     .button:hover, .button:active { background: var(--paper); color: var(--olive); }
     .button svg { inline-size: 1.125rem; block-size: 1.125rem; fill: currentColor; flex: none; }
-    .hero img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1.12; object-fit: cover; object-position: 54% center; background: var(--surface); }
+    .photo { display: block; inline-size: 100%; object-fit: cover; background: var(--surface); }
+    .hero .photo { aspect-ratio: 1.12; object-position: 54% center; }
+    .hero:has(figure[hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .hero:has(figure[hidden]) > div { max-inline-size: 38rem; }
     figcaption { margin-block-start: .65rem; font-size: .82rem; }
     .trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 0; padding: 0; border-block: 1px solid var(--line); list-style: none; }
     .trust li { padding: .9rem 1rem; text-align: center; font-weight: 550; }
@@ -59,10 +62,14 @@
     .services { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: var(--gap); }
     .section-intro p { margin-block-start: .75rem; max-inline-size: 22rem; }
     .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-    .service { padding: clamp(1rem, 2.5vw, 2rem); background: var(--surface); border-block-start: 1px solid var(--line); }
+    .service { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); }
+    .service .photo { aspect-ratio: 16 / 10; object-position: center 46%; }
+    .service .photo-rejuvenation { object-view-box: inset(5% 29% 12% 0); object-position: 18% 44%; }
+    .service-copy { padding: clamp(1rem, 2.5vw, 1.5rem); }
     .service h3 { margin-block-end: .4rem; }
     .process { background: var(--surface); }
     .process-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--gap); align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+    .process-photo .photo { aspect-ratio: 4 / 3; object-position: center 38%; filter: saturate(.83) sepia(.06); }
     .steps { padding: 0; margin: 1.5rem 0 0; list-style: none; }
     .steps li { padding-block: .9rem; border-block-start: 1px solid var(--line); }
     .steps p { margin-block-start: .2rem; }
@@ -85,8 +92,8 @@
     footer a { white-space: nowrap; }
     @media (max-width: 48rem) {
       .hero, .services, .process-inner, .faq { grid-template-columns: minmax(0, 1fr); }
-      .hero img { aspect-ratio: 1.38; }
-      .process-inner { row-gap: .75rem; }
+      .hero .photo { aspect-ratio: 1.38; }
+      .process-inner { row-gap: 1.5rem; }
       .olive { inline-size: min(100%, 15rem); }
     }
     @media (max-width: 32rem) {
@@ -96,6 +103,7 @@
       .closing .button { inline-size: 100%; }
     }
     @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+    [hidden] { display: none; }
   </style>
   <script defer src="./beauty-assets/hairline-kernel.js"></script>
   <script>
@@ -105,8 +113,22 @@
       HL.setReducedMotion(motionPreference.matches);
       motionPreference.addEventListener("change", event => HL.setReducedMotion(event.matches));
       figure.mount({ stage, svg: stage.querySelector("svg"), read: document.createElement("span") }, figure.range[1]);
-      stage.hidden = false;
+      stage.hidden = !document.querySelector(".process-photo").hidden;
     }
+
+    document.addEventListener("error", ({ target }) => {
+      if (!(target instanceof HTMLImageElement) || !target.matches(".photo")) return;
+      const figure = target.closest("figure");
+      if (figure) {
+        figure.hidden = true;
+        if (figure.matches(".process-photo")) {
+          const olive = document.querySelector("[data-olive]");
+          if (olive.querySelector("path")) olive.hidden = false;
+        }
+      } else {
+        target.hidden = true;
+      }
+    }, true);
   </script>
   <script defer src="./beauty-assets/olive.js"></script>
 </head>
@@ -125,8 +147,8 @@
         <a class="button" href="https://wa.me/989123806285?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%D9%94%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%BE%D9%88%D8%B3%D8%AA%D8%8C%20%D9%85%D9%88%20%D9%88%20%D8%B2%DB%8C%D8%A8%D8%A7%DB%8C%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"/></svg>مشاوره در واتساپ</a>
       </div>
       <figure>
-        <img src="./beauty-assets/studio.webp" srcset="./beauty-assets/studio-mobile.webp 800w, ./beauty-assets/studio.webp 1440w" sizes="(max-width: 48rem) 92vw, (max-width: 87rem) 47vw, 600px" width="1440" height="961" fetchpriority="high" alt="اتاق خدمات زیبایی با تخت مراقبت پوست و تجهیزات کلینیکی">
-        <figcaption>تصویر نمونه از فضای خدمات زیبایی</figcaption>
+        <img class="photo" src="https://images.pexels.com/photos/3992806/pexels-photo-3992806.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=627&amp;fit=crop&amp;w=1200" fetchpriority="high" alt="">
+        <figcaption>تصویر نمونه از جلسه مشاوره و مراقبت‌های کلینیک زیبایی</figcaption>
       </figure>
     </section>
 
@@ -140,10 +162,22 @@
         <p>خدمت مدنظر را انتخاب کنید و سؤال‌هایتان را در جلسهٔ مشاوره مطرح کنید.</p>
       </div>
       <div class="service-grid">
-        <article class="service"><h3>تزریق ژل و بوتاکس</h3><p>مشاوره دربارهٔ حجم و فرم صورت یا خطوط ناشی از حرکت عضلات.</p></article>
-        <article class="service"><h3>لیزر موهای زائد</h3><p>بررسی ناحیهٔ مدنظر و گفت‌وگو دربارهٔ برنامهٔ جلسات.</p></article>
-        <article class="service"><h3>فیشال تخصصی</h3><p>انتخاب نوع پاک‌سازی و مراقبت صورت متناسب با نیاز پوست.</p></article>
-        <article class="service"><h3>جوان‌سازی و مزوتراپی</h3><p>مرور گزینه‌های جوان‌سازی با توجه به وضعیت پوست و هدف شما.</p></article>
+        <article class="service">
+          <img class="photo" src="https://images.pexels.com/photos/7446683/pexels-photo-7446683.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" loading="lazy" decoding="async" alt="">
+          <div class="service-copy"><h3>تزریق ژل و بوتاکس</h3><p>مشاوره دربارهٔ حجم و فرم صورت یا خطوط ناشی از حرکت عضلات.</p></div>
+        </article>
+        <article class="service">
+          <img class="photo" src="https://images.pexels.com/photos/10822254/pexels-photo-10822254.jpeg" loading="lazy" decoding="async" alt="">
+          <div class="service-copy"><h3>لیزر موهای زائد</h3><p>بررسی ناحیهٔ مدنظر و گفت‌وگو دربارهٔ برنامهٔ جلسات.</p></div>
+        </article>
+        <article class="service">
+          <img class="photo" src="https://images.pexels.com/photos/6663433/pexels-photo-6663433.jpeg" loading="lazy" decoding="async" alt="">
+          <div class="service-copy"><h3>فیشال تخصصی</h3><p>انتخاب نوع پاک‌سازی و مراقبت صورت متناسب با نیاز پوست.</p></div>
+        </article>
+        <article class="service">
+          <img class="photo photo-rejuvenation" src="https://images.pexels.com/photos/3992806/pexels-photo-3992806.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=627&amp;fit=crop&amp;w=1200" loading="lazy" decoding="async" alt="">
+          <div class="service-copy"><h3>جوان‌سازی و مزوتراپی</h3><p>مرور گزینه‌های جوان‌سازی با توجه به وضعیت پوست و هدف شما.</p></div>
+        </article>
       </div>
     </section>
 
@@ -157,6 +191,10 @@
             <li><h3>هماهنگی مراجعه</h3><p>پس از مشاوره، در صورت تمایل زمان انجام خدمت را هماهنگ کنید.</p></li>
           </ol>
         </div>
+        <figure class="process-photo">
+          <img class="photo" src="https://images.pexels.com/photos/7446683/pexels-photo-7446683.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" loading="lazy" decoding="async" alt="">
+          <figcaption>محیطی تخصصی و آرام با همراهی پزشکان خانم</figcaption>
+        </figure>
         <div class="olive" data-olive hidden aria-hidden="true"><svg viewBox="0 0 400 320" focusable="false"></svg></div>
       </div>
     </section>
@@ -176,7 +214,7 @@
     </section>
   </main>
   <footer>
-    <div class="wrap">عکس نمونه، برش و فشرده‌شده، از <a href="https://commons.wikimedia.org/wiki/File:Bright_and_modern_beauty_treatment_room.jpg"><bdi lang="en">Shixart1985</bdi></a>، <a href="https://creativecommons.org/licenses/by/2.0/"><bdi lang="en">CC BY 2.0</bdi></a></div>
+    <div class="wrap">عکس‌های نمونه از <a href="https://www.pexels.com/"><bdi lang="en">Pexels</bdi></a></div>
   </footer>
   <script>
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
