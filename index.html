@@ -71,8 +71,9 @@
     .copy { align-self:center }
     .eyebrow { gap:11px; color:#7f6a40; font-size:13px; font-weight:600; margin:0 0 18px }
     .eyebrow::before { content:""; width:30px; height:1px; background:#af9257 }
-    h1 { margin:0; font-size:clamp(46px,6.1vw,92px); line-height:1.36; font-weight:800; letter-spacing:-.025em }
-    h1 span { display:block; color:var(--gold) }
+    h1 { margin:0; font-size:clamp(46px,6.1vw,92px); line-height:1.36; font-weight:800; letter-spacing:0 }
+    #headline > .headline-accent { display:block; color:var(--gold) }
+    #headline .headline-punctuation { margin-inline-start:.08em }
     .intro { font-size:16px; color:var(--muted); max-width:32em; margin:20px 0 25px }
     .actions { flex-wrap:wrap; gap:10px }
     .photo { margin:0; min-width:0 }
@@ -383,7 +384,7 @@
       <section class="wrap hero" aria-labelledby="headline">
         <div class="copy">
           <p class="leading-8 eyebrow">دندانپزشکی و طراحی لبخند در ایلام</p>
-          <h1 id="headline">لبخندی طبیعی،<span>به زیبایی خودت.</span></h1>
+          <h1 id="headline">لبخندی طبیعی<span class="headline-punctuation">،</span><span class="headline-accent">به زیبایی خودت<span class="headline-punctuation">.</span></span></h1>
           <p class="leading-8 intro">از معاینهٔ اولیه تا طرح درمان، گزینه‌ها را با توجه به سلامت دندان‌ها و نتیجه‌ای که برای لبخندتان می‌خواهید، با هم بررسی می‌کنیم.</p>
           <div class="actions">
             <button class="button primary" type="button" data-book><svg class="icon" data-lucide="message-circle" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><use href="#lucide-message-circle"/></svg>رزرو نوبت</button>
