@@ -104,6 +104,7 @@ svg { display: block; }
 .service-panel { background: var(--pale-blue); }
 .panel img { height: 100%; min-height: 0; object-fit: cover; aspect-ratio: 1.45; }
 #facial img { object-fit: cover; object-position: center 25%; }
+#injectables img { object-fit: cover; object-position: center 35%; }
 .panel-copy { padding: clamp(24px, 4vw, 64px); align-self: center; }
 .panel-copy p { margin-block: 12px 16px; color: var(--muted); }
 .benefits { padding: 0; list-style: none; }
