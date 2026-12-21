@@ -114,11 +114,9 @@ svg { display: block; }
 
 .results { background: var(--pale-blue); }
 .result-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); background: var(--white); }
-.result-panel > :is(img, .pores-crop) { grid-column: 2; grid-row: 1; }
+.result-panel > img { grid-column: 2; grid-row: 1; }
 .result-panel .panel-copy { grid-column: 1; grid-row: 1; }
 .frame-spots { object-position: 47% 47%; }
-.pores-crop { overflow: clip; aspect-ratio: 1.45; }
-.pores-crop img { transform: scale(1.48); transform-origin: 50% 62%; }
 .frame-lines { object-position: 56% 30%; }
 .result-panel .frame-hydration { aspect-ratio: 1.07; object-position: center 36%; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; color: var(--blue-ink); font-weight: 700; }
@@ -182,7 +180,7 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
   .hero p { margin-block: 12px 16px; }
   .hero .button { padding-inline: 12px; font-size: .9rem; }
   .panel, .result-panel, .faq-grid { grid-template-columns: minmax(0, 1fr); }
-  .result-panel > :is(img, .pores-crop, .panel-copy) { grid-column: auto; grid-row: auto; }
+  .result-panel > :is(img, .panel-copy) { grid-column: auto; grid-row: auto; }
   .panel img { height: auto; }
   .tab-list a { padding-inline: 12px; font-size: .91rem; }
   .tab-hint { display: block; margin-block-start: 8px; color: var(--muted); font-size: .8125rem; }
