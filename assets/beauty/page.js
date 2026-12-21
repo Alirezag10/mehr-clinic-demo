@@ -114,3 +114,15 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   document.fonts.ready.then(updateLayout);
   window.addEventListener('hashchange', syncHash);
 });
+
+document.querySelector('.faq-items').addEventListener('click', (event) => {
+  const summary = event.target.closest('summary');
+  if (!summary || summary.parentElement.open) return;
+
+  // An answer above the selected question can close in the same click.
+  const top = summary.getBoundingClientRect().top;
+  requestAnimationFrame(() => {
+    const shift = summary.getBoundingClientRect().top - top;
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  });
+});
