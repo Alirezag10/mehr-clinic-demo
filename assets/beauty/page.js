@@ -20,6 +20,8 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   let activeIndex = 0;
 
   list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', list.dataset.tablist);
+  list.setAttribute('aria-orientation', 'horizontal');
   marker.className = 'tab-marker';
   marker.setAttribute('aria-hidden', 'true');
   list.append(marker);
@@ -71,7 +73,8 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
     });
 
     tab.addEventListener('keydown', (event) => {
-      if (event.key === ' ') {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.key === ' ' || event.key === 'Enter') {
         event.preventDefault();
         select(index, index !== activeIndex);
         return;

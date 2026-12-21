@@ -11,8 +11,23 @@
   font-display: swap;
 }
 
+/* Match Persian text widths while Vazirmatn is downloading. */
+@font-face {
+  font-family: 'Vazirmatn Fallback';
+  src: local('Tahoma');
+  font-weight: 400;
+  size-adjust: 94%;
+}
+
+@font-face {
+  font-family: 'Vazirmatn Fallback';
+  src: local('Tahoma Bold');
+  font-weight: 600 900;
+  size-adjust: 83%;
+}
+
 :root {
-  --font: Vazirmatn, Tahoma, sans-serif;
+  --font: Vazirmatn, 'Vazirmatn Fallback', Tahoma, sans-serif;
   --white: #ffffff;
   --glass: rgb(255 255 255 / 92%);
   --pale-blue: #e5eff7;
@@ -210,4 +225,8 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .tab-list a[aria-selected='true'] { text-decoration: underline; text-underline-offset: .35em; }
 }
