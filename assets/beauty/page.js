@@ -116,6 +116,21 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   observer.observe(list);
   document.fonts.ready.then(updateLayout);
   window.addEventListener('hashchange', syncHash);
+
+  if (switcher.closest('#results')) {
+    const preloadImages = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preloadImages.disconnect();
+      panels.forEach((panel, index) => {
+        if (index === activeIndex) return;
+        const image = panel.querySelector('img');
+        image.fetchPriority = 'low';
+        // Lazy images in hidden panels otherwise wait until the first click.
+        image.loading = 'eager';
+      });
+    }, { rootMargin: '400px 0px' });
+    preloadImages.observe(list);
+  }
 });
 
 document.querySelector('.faq-items').addEventListener('click', (event) => {
