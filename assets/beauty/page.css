@@ -176,6 +176,10 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
 .closing { background: var(--pale-blue); padding-block: clamp(44px, 6vw, 84px); }
 .closing-grid { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); }
 .closing p { color: var(--muted); margin-block-start: 12px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+.social-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding-inline: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: .875rem; }
+a.social-link:hover { border-color: var(--blue); color: var(--blue-ink); }
+.social-link svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .site-footer { padding-block: 20px; }
 .footer-grid { display: grid; grid-template-columns: max-content 1fr; align-items: start; gap: var(--gap); }
 
