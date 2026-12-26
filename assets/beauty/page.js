@@ -1,5 +1,5 @@
 // Set the clinic's confirmed WhatsApp number in international format, digits only.
-const clinicWhatsApp = '';
+const clinicWhatsApp = '989123806285';
 if (/^[1-9]\d{7,14}$/.test(clinicWhatsApp)) {
   document.querySelectorAll('[data-whatsapp]').forEach((link) => {
     const url = new URL(link.href);
