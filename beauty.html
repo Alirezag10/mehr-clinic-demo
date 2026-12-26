@@ -203,10 +203,6 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
 .closing p { color: var(--muted); margin-block-start: 12px; }
 .site-footer { padding-block: 20px; }
 .footer-grid { display: grid; grid-template-columns: max-content 1fr; align-items: start; gap: var(--gap); }
-.credits { justify-self: end; color: var(--muted); font-size: .87rem; }
-.credits summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
-.credit-links { display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: 42rem; }
-.credit-links a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: .19em; }
 
 @media (max-width: 895px) {
   :root { --header-offset: 111px; }
@@ -245,7 +241,6 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
   .faq .section-head { margin-block-end: 0; }
   .closing-grid { align-items: flex-start; flex-direction: column; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .credits { justify-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -445,19 +440,6 @@ details[open] .answer { animation: panel-in 250ms var(--ease) both; }
 
   <footer class="site-footer"><div class="wrap footer-grid">
     <a class="brand" href="#top"><svg class="brand-icon" aria-hidden="true"><use href="#mark"/></svg><span>کلینیک پوست، مو و زیبایی</span></a>
-    <details class="credits">
-      <summary>منابع تصاویر</summary>
-      <div class="credit-links">
-        <a href="https://www.pexels.com/photo/woman-during-laser-hair-removal-16032305/">لیزر</a>
-        <a href="https://www.pexels.com/photo/woman-having-cosmetic-treatment-4586709/">روش تزریقی زیبایی</a>
-        <a href="https://www.pexels.com/photo/woman-having-a-facial-treatment-10600169/">نوردرمانی</a>
-        <a href="https://www.pexels.com/photo/a-woman-with-freckles-and-a-black-top-17580288/">رنگ و بافت پوست</a>
-        <a href="https://www.pexels.com/photo/a-close-up-shot-of-a-woman-s-face-6475987/">آکنه (Hanna Pad)</a>
-        <a href="https://www.pexels.com/photo/a-woman-with-wrinkles-8625546/">خطوط چهره</a>
-        <a href="https://www.pexels.com/photo/aesthetic-clinic-11024139/">اتاق درمان</a>
-        <a href="https://www.pexels.com/photo/young-doctor-in-uniform-with-stethoscope-and-notebook-in-medical-room-4173248/">پرترهٔ نمونهٔ پزشک (Gustavo Fring)</a>
-      </div>
-    </details>
   </div></footer>
 </body>
 </html>
