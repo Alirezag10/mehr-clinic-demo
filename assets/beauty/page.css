@@ -80,7 +80,8 @@ svg { display: block; }
 
 .site-header { position: sticky; inset-block-start: 0; z-index: 5; background: var(--glass); backdrop-filter: blur(18px); border-block-end: 1px solid var(--line); }
 .header-grid { min-height: 73px; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: clamp(12px, 3vw, 40px); }
-.brand { display: inline-flex; gap: 8px; align-items: center; width: fit-content; font-size: .99rem; font-weight: 800; line-height: 1.35; }
+.brand { position: relative; display: inline-flex; gap: 8px; align-items: center; width: fit-content; font-size: .99rem; font-weight: 800; line-height: 1.35; }
+.brand::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
 .brand-icon { width: 37px; height: 37px; color: var(--aqua); flex: none; transition: transform 280ms var(--ease); }
 .brand:is(:hover, :focus-visible) .brand-icon { transform: rotate(-8deg) translateY(-2px); }
 .site-nav { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 2.5vw, 36px); }

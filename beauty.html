@@ -105,7 +105,8 @@ svg { display: block; }
 
 .site-header { position: sticky; inset-block-start: 0; z-index: 5; background: var(--glass); backdrop-filter: blur(18px); border-block-end: 1px solid var(--line); }
 .header-grid { min-height: 73px; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: clamp(12px, 3vw, 40px); }
-.brand { display: inline-flex; gap: 8px; align-items: center; width: fit-content; font-size: .99rem; font-weight: 800; line-height: 1.35; }
+.brand { position: relative; display: inline-flex; gap: 8px; align-items: center; width: fit-content; font-size: .99rem; font-weight: 800; line-height: 1.35; }
+.brand::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
 .brand-icon { width: 37px; height: 37px; color: var(--aqua); flex: none; transition: transform 280ms var(--ease); }
 .brand:is(:hover, :focus-visible) .brand-icon { transform: rotate(-8deg) translateY(-2px); }
 .site-nav { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 2.5vw, 36px); }
@@ -278,7 +279,7 @@ svg { display: block; }
           <p class="tab-hint">برای دیدن خدمات بیشتر، نوار را بکشید.</p>
 
           <article class="service-panel panel" id="facial">
-            <img srcset="./images/beauty/facial-640.webp 640w, ./images/beauty/facial-960.webp 960w, ./images/beauty/facial.webp 1200w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 50vw, 700px" src="./images/beauty/facial.webp" width="1200" height="1600" alt="انجام فیشال با دستگاه روی پوست مراجعه‌کننده" loading="lazy" decoding="async">
+            <img srcset="./images/beauty/facial-640.webp 640w, ./images/beauty/facial-720.webp 720w, ./images/beauty/facial-960.webp 960w, ./images/beauty/facial.webp 1200w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 50vw, 700px" src="./images/beauty/facial.webp" width="1200" height="1600" alt="انجام فیشال با دستگاه روی پوست مراجعه‌کننده" loading="lazy" decoding="async">
             <div class="panel-copy"><h3>پاکسازی و فیشال تخصصی</h3><p>جلسه با بررسی پوست شروع می‌شود و مراحل پاکسازی و مراقبت بر همان اساس انتخاب می‌شوند.</p><ul class="benefits"><li>پاکسازی چربی و آلودگی سطحی</li><li>لایه‌برداری متناسب با حساسیت پوست</li><li>مراقبت مرطوب‌کننده در پایان جلسه</li></ul></div>
           </article>
           <article class="service-panel panel" id="injectables">
@@ -327,7 +328,7 @@ svg { display: block; }
           <li><span class="step-number" aria-hidden="true">۰۳</span><h3><svg aria-hidden="true"><use href="#care"/></svg>پیگیری پس از درمان</h3><p>مراقبت‌های بعدی و زمان ارزیابی دوباره را مشخص کنید.</p></li>
         </ol>
         <div class="gallery">
-          <figure><img srcset="./images/beauty/clinic-640.webp 640w, ./images/beauty/clinic-960.webp 960w, ./images/beauty/clinic.webp 1050w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 90vw, 1220px" src="./images/beauty/clinic.webp" width="1050" height="680" alt="اتاق روشن درمان با تخت و تجهیزات زیبایی" loading="lazy" decoding="async"><figcaption>اتاق درمان زیبایی (عکس نمونه)</figcaption></figure>
+          <figure><img srcset="./images/beauty/clinic-640.webp 640w, ./images/beauty/clinic-720.webp 720w, ./images/beauty/clinic-960.webp 960w, ./images/beauty/clinic.webp 1050w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 90vw, 1220px" src="./images/beauty/clinic.webp" width="1050" height="680" alt="اتاق روشن درمان با تخت و تجهیزات زیبایی" loading="lazy" decoding="async"><figcaption>اتاق درمان زیبایی (عکس نمونه)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -345,7 +346,7 @@ svg { display: block; }
           <a class="button primary" href="https://wa.me/?text=سلام،%20برای%20مشاورهٔ%20پوست%20و%20زیبایی%20وقت%20می‌خواستم." data-whatsapp><svg aria-hidden="true"><use href="#whatsapp"/></svg>هماهنگی مشاوره در واتساپ</a>
         </div>
         <figure class="doctor-portrait">
-          <img srcset="./images/beauty/doctor-640.webp 640w, ./images/beauty/doctor-960.webp 960w, ./images/beauty/doctor.webp 1160w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 50vw, 700px" src="./images/beauty/doctor.webp" width="1160" height="800" alt="پرترهٔ زنی با روپوش سفید و گوشی پزشکی" loading="lazy" decoding="async">
+          <img srcset="./images/beauty/doctor-640.webp 640w, ./images/beauty/doctor-720.webp 720w, ./images/beauty/doctor-960.webp 960w, ./images/beauty/doctor.webp 1160w" sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 895px) 50vw, 700px" src="./images/beauty/doctor.webp" width="1160" height="800" alt="پرترهٔ زنی با روپوش سفید و گوشی پزشکی" loading="lazy" decoding="async">
           <figcaption>پرترهٔ نمونه برای بخش معرفی پزشک</figcaption>
         </figure>
       </div>

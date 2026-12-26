@@ -132,7 +132,7 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   document.fonts.ready.then(scheduleLayout);
   window.addEventListener('hashchange', syncHash);
 
-  if (switcher.closest('#results')) {
+  if (switcher.closest('#services, #results')) {
     const preloadImages = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       preloadImages.disconnect();
