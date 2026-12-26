@@ -26,22 +26,38 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   marker.setAttribute('aria-hidden', 'true');
   list.append(marker);
 
-  function placeMarker() {
+  let layoutFrame = 0;
+  let revealTarget = null;
+
+  function updateLayout() {
+    layoutFrame = 0;
     const activeTab = tabs[activeIndex];
-    marker.style.transform = `translateX(${activeTab.offsetLeft}px) scaleX(${activeTab.offsetWidth})`;
+    // Read every layout value before writing styles or scroll positions.
+    const left = activeTab.offsetLeft;
+    const width = activeTab.offsetWidth;
+    const overflow = scroller.scrollWidth > scroller.clientWidth + 1;
+    const target = revealTarget || (!list.contains(document.activeElement) ? activeTab : null);
+    revealTarget = null;
+    let delta = 0;
+    let scrollLeft = 0;
+    if (target) {
+      const viewport = scroller.getBoundingClientRect();
+      const bounds = target.getBoundingClientRect();
+      delta = Math.min(0, bounds.left - viewport.left) + Math.max(0, bounds.right - viewport.right);
+      scrollLeft = scroller.scrollLeft;
+    }
+    marker.style.transform = `translateX(${left}px) scaleX(${width})`;
+    hint.hidden = !overflow;
+    if (delta) scroller.scrollLeft = scrollLeft + delta;
+  }
+
+  function scheduleLayout() {
+    if (!layoutFrame) layoutFrame = requestAnimationFrame(updateLayout);
   }
 
   function revealTab(tab) {
-    const viewport = scroller.getBoundingClientRect();
-    const bounds = tab.getBoundingClientRect();
-    const delta = Math.min(0, bounds.left - viewport.left) + Math.max(0, bounds.right - viewport.right);
-    scroller.scrollLeft += delta;
-  }
-
-  function updateLayout() {
-    placeMarker();
-    hint.hidden = scroller.scrollWidth <= scroller.clientWidth + 1;
-    if (!list.contains(document.activeElement)) revealTab(tabs[activeIndex]);
+    revealTarget = tab;
+    scheduleLayout();
   }
 
   function select(index, animate = false) {
@@ -53,7 +69,6 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
       panels[position].hidden = !selected;
       panels[position].classList.toggle('enter', selected && animate);
     });
-    placeMarker();
     revealTab(tabs[index]);
   }
 
@@ -111,10 +126,10 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   const initialIndex = tabs.findIndex((tab) => tab.hash === location.hash);
   select(Math.max(0, initialIndex));
   requestAnimationFrame(() => marker.classList.add('move'));
-  const observer = new ResizeObserver(updateLayout);
+  const observer = new ResizeObserver(scheduleLayout);
   observer.observe(scroller);
   observer.observe(list);
-  document.fonts.ready.then(updateLayout);
+  document.fonts.ready.then(scheduleLayout);
   window.addEventListener('hashchange', syncHash);
 
   if (switcher.closest('#results')) {
