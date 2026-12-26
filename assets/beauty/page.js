@@ -9,6 +9,13 @@ if (/^[1-9]\d{7,14}$/.test(clinicWhatsApp)) {
   document.querySelector('[data-whatsapp-hint]').textContent = 'دربارهٔ دغدغهٔ پوست یا مویتان در واتساپ پیام بدهید.';
 }
 
+// ResizeObserver runs after layout. Measure every tab group before any group writes.
+const tabMeasurements = [];
+const tabResizeObserver = new ResizeObserver(() => {
+  const updates = tabMeasurements.map((measure) => measure());
+  updates.forEach((update) => update());
+});
+
 // Sliding selection marker adapted from 21st.dev Animated Tabs for native RTL controls.
 document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   const list = switcher.querySelector('[data-tablist]');
@@ -28,27 +35,27 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
 
   let layoutFrame = 0;
   let revealTarget = null;
+  let geometry = null;
+  let scrollPosition = 0;
 
   function updateLayout() {
     layoutFrame = 0;
+    if (!geometry) return;
     const activeTab = tabs[activeIndex];
-    // Read every layout value before writing styles or scroll positions.
-    const left = activeTab.offsetLeft;
-    const width = activeTab.offsetWidth;
-    const overflow = scroller.scrollWidth > scroller.clientWidth + 1;
+    const active = geometry.tabs[activeIndex];
     const target = revealTarget || (!list.contains(document.activeElement) ? activeTab : null);
     revealTarget = null;
-    let delta = 0;
-    let scrollLeft = 0;
+    marker.style.transform = `translateX(${active.left}px) scaleX(${active.markerWidth})`;
+    hint.hidden = !geometry.overflow;
     if (target) {
-      const viewport = scroller.getBoundingClientRect();
-      const bounds = target.getBoundingClientRect();
-      delta = Math.min(0, bounds.left - viewport.left) + Math.max(0, bounds.right - viewport.right);
-      scrollLeft = scroller.scrollLeft;
+      const bounds = geometry.tabs[tabs.indexOf(target)];
+      const left = bounds.viewportLeft - scrollPosition;
+      const delta = Math.min(0, left) + Math.max(0, left + bounds.width - geometry.viewportWidth);
+      if (delta) {
+        scrollPosition += delta;
+        scroller.scrollBy({ left: delta, behavior: 'instant' });
+      }
     }
-    marker.style.transform = `translateX(${left}px) scaleX(${width})`;
-    hint.hidden = !overflow;
-    if (delta) scroller.scrollLeft = scrollLeft + delta;
   }
 
   function scheduleLayout() {
@@ -59,6 +66,33 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
     revealTarget = tab;
     scheduleLayout();
   }
+
+  tabMeasurements.push(() => {
+    const viewport = scroller.getBoundingClientRect();
+    const position = scroller.scrollLeft;
+    const measured = {
+      viewportWidth: viewport.width,
+      overflow: scroller.scrollWidth > scroller.clientWidth + 1,
+      tabs: tabs.map((tab) => {
+        const bounds = tab.getBoundingClientRect();
+        return {
+          left: tab.offsetLeft,
+          width: bounds.width,
+          markerWidth: tab.offsetWidth,
+          viewportLeft: bounds.left - viewport.left + position,
+        };
+      }),
+    };
+    return () => {
+      geometry = measured;
+      scrollPosition = position;
+      scheduleLayout();
+    };
+  });
+
+  scroller.addEventListener('scroll', () => {
+    scrollPosition = scroller.scrollLeft;
+  }, { passive: true });
 
   function select(index, animate = false) {
     activeIndex = index;
@@ -126,10 +160,9 @@ document.querySelectorAll('[data-tabs]').forEach((switcher) => {
   const initialIndex = tabs.findIndex((tab) => tab.hash === location.hash);
   select(Math.max(0, initialIndex));
   requestAnimationFrame(() => marker.classList.add('move'));
-  const observer = new ResizeObserver(scheduleLayout);
-  observer.observe(scroller);
-  observer.observe(list);
-  document.fonts.ready.then(scheduleLayout);
+  tabResizeObserver.observe(scroller);
+  tabResizeObserver.observe(list);
+  tabs.forEach((tab) => tabResizeObserver.observe(tab));
   window.addEventListener('hashchange', syncHash);
 
   if (switcher.closest('#services, #results')) {
